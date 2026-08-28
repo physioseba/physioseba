@@ -550,40 +550,6 @@ button{font-family:inherit; cursor:pointer;}
 .condition-card p{color:var(--color-text-muted); font-size:.85rem;}
 
 /* =========================================================
-   MODAL (service learn-more)
-========================================================= */
-.modal-overlay{
-  position:fixed; inset:0; background:rgba(7,52,69,.55); display:none; align-items:flex-end;
-  justify-content:center; z-index:300; padding:0; backdrop-filter:blur(2px);
-}
-.modal-overlay.is-open{display:flex;}
-.modal-box{
-  background:var(--color-surface); width:100%; max-width:560px; border-radius:24px 24px 0 0;
-  padding:2rem 1.6rem 2.2rem; max-height:88vh; overflow-y:auto; box-shadow:var(--shadow-lg);
-  animation:modalUp .25s ease;
-}
-@keyframes modalUp{from{transform:translateY(24px); opacity:0;} to{transform:translateY(0); opacity:1;}}
-@media (min-width:680px){
-  .modal-overlay{align-items:center;}
-  .modal-box{border-radius:24px; padding:2.4rem;}
-}
-.modal-close{
-  position:absolute; top:1.1rem; right:1.1rem; width:38px; height:38px; border-radius:50%;
-  background:var(--color-surface-alt); border:none; display:flex; align-items:center; justify-content:center; color:var(--color-text-muted);
-}
-.modal-box{position:relative;}
-.modal-icon{
-  width:56px; height:56px; border-radius:14px; background:var(--color-primary-tint); color:var(--color-primary);
-  display:flex; align-items:center; justify-content:center; margin-bottom:1rem;
-}
-.modal-box h3{font-size:1.4rem; margin-bottom:.6rem;}
-.modal-box .modal-desc{color:var(--color-text-muted); margin-bottom:1.1rem;}
-.modal-list{display:flex; flex-direction:column; gap:.6rem; margin-bottom:1.5rem;}
-.modal-list li{display:flex; gap:.6rem; align-items:flex-start; font-size:.94rem; color:var(--color-text);}
-.modal-list .icon{width:18px; height:18px; color:var(--color-teal); margin-top:.15rem;}
-.modal-actions{display:flex; flex-wrap:wrap; gap:.7rem;}
-
-/* =========================================================
    REVIEWS
 ========================================================= */
 .reviews-track{display:grid; gap:1.4rem; grid-template-columns:repeat(auto-fit,minmax(270px,1fr));}
@@ -912,9 +878,30 @@ button{font-family:inherit; cursor:pointer;}
     text-align:center;
   }
 }
+
+.learn-more{
+  display:inline-flex;align-items:center;gap:.35rem;margin-top:.65rem;
+  color:var(--color-primary);font-size:.82rem;font-weight:800;
+}
+.area-card:hover .learn-more{text-decoration:underline;}
+@media (max-width:600px){.hero-cta .btn{width:100%;}}
+
+:focus-visible{outline:3px solid #F2884B;outline-offset:3px}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:9999;background:#fff;color:#073445;padding:10px 15px;border-radius:10px;font-weight:800}
+.skip-link:focus{top:12px}
+.navlinks a[aria-current="page"]{color:var(--a)}
+.btn{min-height:46px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+
+.trust-strip{background:#fff;border-bottom:1px solid var(--bd);padding:16px 0}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.trust-grid div{padding:10px 12px;text-align:center}
+.trust-grid strong{display:block;color:var(--pd);font-size:.9rem}
+.trust-grid span{display:block;color:var(--mut);font-size:.76rem}
+@media(max-width:700px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-<body>
+<body><a class="skip-link" href="#main-content">Skip to content</a>
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <!-- ============ SVG ICON SPRITE ============ -->
@@ -951,7 +938,7 @@ button{font-family:inherit; cursor:pointer;}
   <div class="container header-inner">
     <a href="#top" class="brand" aria-label="Physio Seba home">
 <span class="brand-mark">
-  <img src="assets/physio-seba-icon.png" alt="Physio Seba">
+  <img src="assets/physio-seba-icon.svg" alt="Physio Seba" loading="lazy" decoding="async">
 </span>     
       <span>Physio Seba<small>Home Physiotherapy, Dhaka</small></span>
     </a>
@@ -968,7 +955,7 @@ button{font-family:inherit; cursor:pointer;}
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-accent btn-sm header-call" href="tel:+8801914958611">
+      <a class="btn btn-accent btn-sm header-call" href="tel:+8801914958611" aria-label="Call Physio Seba">
         <svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg> Call Now
       </a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobilePanel" aria-label="Open menu">
@@ -985,7 +972,7 @@ button{font-family:inherit; cursor:pointer;}
     <a href="#faq">FAQ</a>
     <a href="#about">About Us</a>
     <a href="#contact">Contact</a>
-    <a class="btn btn-accent btn-block" href="tel:+8801914958611">
+    <a class="btn btn-accent btn-block" href="tel:+8801914958611" aria-label="Call Physio Seba">
       <svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg> Call +8801914958611
     </a>
   </div>
@@ -994,6 +981,16 @@ button{font-family:inherit; cursor:pointer;}
 <main id="main">
 
 <!-- ============ HERO ============ -->
+<section class="trust-strip" aria-label="Why patients choose Physio Seba">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div><strong>Home Visits</strong><span>Convenient care at home</span></div>
+      <div><strong>Dhaka Coverage</strong><span>Multiple service areas</span></div>
+      <div><strong>Personalized Care</strong><span>Assessment-led treatment</span></div>
+      <div><strong>Easy Booking</strong><span>Call or WhatsApp</span></div>
+    </div>
+  </div>
+</section>
 <section class="hero" id="top" aria-labelledby="hero-heading">
   <div class="container hero-grid">
     <div class="hero-copy">
@@ -1002,9 +999,9 @@ button{font-family:inherit; cursor:pointer;}
       <p class="hero-bn">আপনার বাড়িতে নির্ভরযোগ্য ফিজিওথেরাপি সেবা</p>
       <p class="hero-sub">Professional physiotherapy care at your home — no travel, no waiting rooms. Physio Seba sends qualified physiotherapists to your doorstep anywhere in Dhaka for stroke rehab, pain relief, post-surgery recovery and elderly care.</p>
       <div class="hero-cta">
-<a class="btn btn-accent" href="tel:+8801914958611" >          <svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg> Call Now: +8801914958611
+<a class="btn btn-accent" href="tel:+8801914958611" aria-label="Call Physio Seba" >          <svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg> Call Now: +8801914958611
         </a>
-<a class="btn btn-whatsapp" href="https://wa.me/8801914958611" target="_blank" rel="noopener" >          <svg class="icon" aria-hidden="true"><use href="#ic-whatsapp"/></svg> Chat on WhatsApp
+<a class="btn btn-whatsapp" href="https://wa.me/8801914958611" aria-label="Contact Physio Seba on WhatsApp" target="_blank" rel="noopener" >          <svg class="icon" aria-hidden="true"><use href="#ic-whatsapp"/></svg> Chat on WhatsApp
         </a>
       </div>
       <ul class="hero-trust">
@@ -1170,7 +1167,7 @@ Learn More
         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg></div>
         <h3>Post-Surgery Rehabilitation</h3>
         <p>Guided recovery after orthopedic or general surgery to restore strength, mobility and confidence.</p>
-        <button class="btn btn-ghost btn-sm" data-modal-target="post-surgery">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+        <a class="btn btn-ghost btn-sm" href="/post-surgery-rehabilitation/">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
       </article>
 
       <article class="service-card reveal">
@@ -1186,14 +1183,14 @@ Learn More
         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-bone"/></svg></div>
         <h3>Neck Pain Treatment</h3>
         <p>Relief from neck stiffness, tension and pain caused by posture, injury or desk work.</p>
-        <button class="btn btn-ghost btn-sm" data-modal-target="neck-pain">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+        <a class="btn btn-ghost btn-sm" href="/neck-pain-physiotherapy/">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
       </article>
 
       <article class="service-card reveal">
         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-walk"/></svg></div>
         <h3>Knee Pain Physiotherapy</h3>
         <p>Pain relief and strengthening programs for arthritis, ligament injury and post-surgical knees.</p>
-        <button class="btn btn-ghost btn-sm" data-modal-target="knee-pain">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+        <a class="btn btn-ghost btn-sm" href="/knee-pain-physiotherapy/">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
       </article>
 
       <article class="service-card reveal">
@@ -1210,152 +1207,19 @@ Learn More
         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-users"/></svg></div>
         <h3>Elderly Care Physiotherapy</h3>
         <p>Gentle, safe physiotherapy to improve balance, strength and independence for senior citizens.</p>
-        <button class="btn btn-ghost btn-sm" data-modal-target="elderly-care">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+        <a class="btn btn-ghost btn-sm" href="/elderly-care-physiotherapy/">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
       </article>
 
       <article class="service-card reveal">
         <div class="service-icon"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg></div>
         <h3>Pain Management Physiotherapy</h3>
         <p>Non-invasive, drug-free techniques to manage chronic pain and improve quality of life.</p>
-        <button class="btn btn-ghost btn-sm" data-modal-target="pain-management">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+        <a class="btn btn-ghost btn-sm" href="/pain-management-physiotherapy/">Learn More <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
       </article>
 
     </div>
   </div>
 </section>
-
-<!-- ============ SERVICE MODALS ============ -->
-<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <button class="modal-close" id="modalCloseBtn" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#ic-close"/></svg></button>
-    <div id="modalContentRoot"></div>
-  </div>
-</div>
-
-<!-- Hidden templates (kept in static HTML for SEO content value, also used as JS source) -->
-<div id="modal-data" hidden>
-
-  <div data-id="home-physiotherapy">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div>
-    <h3 id="modalTitle">Home Physiotherapy</h3>
-    <p class="modal-desc">Our core service: a complete physiotherapy assessment and treatment plan delivered at your home anywhere in Dhaka, so you recover comfortably without travel or waiting rooms.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Full physical assessment at your home</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Manual therapy and therapeutic exercise</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Personalized home exercise program</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Family and caregiver guidance</li>
-    </ul>
-  </div>
-
-  <div data-id="stroke-rehabilitation">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-brain"/></svg></div>
-    <h3 id="modalTitle">Stroke Rehabilitation</h3>
-    <p class="modal-desc">Structured neuro-rehabilitation physiotherapy for stroke patients, focused on regaining movement, balance and daily-life independence at home.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Gait and balance training</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Neuro-developmental treatment techniques</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Bed mobility and transfer training</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Caregiver training for daily support</li>
-    </ul>
-  </div>
-
-  <div data-id="sports-injury">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-activity"/></svg></div>
-    <h3 id="modalTitle">Sports Injury Rehabilitation</h3>
-    <p class="modal-desc">Recovery programs for sprains, strains and ligament injuries, designed to safely return athletes and active individuals to full performance.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Injury-specific manual therapy</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Strength and conditioning exercises</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Return-to-sport progression plan</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Injury-prevention guidance</li>
-    </ul>
-  </div>
-
-  <div data-id="post-surgery">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg></div>
-    <h3 id="modalTitle">Post-Surgery Rehabilitation</h3>
-    <p class="modal-desc">Safe, progressive physiotherapy after orthopedic or general surgery — including knee replacement, hip replacement and spine surgery — delivered at home.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Wound-safe early mobilization</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Progressive strength rebuilding</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Scar and swelling management</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Return-to-routine activity plan</li>
-    </ul>
-  </div>
-
-  <div data-id="back-pain">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-spine"/></svg></div>
-    <h3 id="modalTitle">Back Pain Treatment</h3>
-    <p class="modal-desc">Evidence-based physiotherapy for acute and chronic back pain, combining manual therapy, posture correction and core strengthening.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Spinal mobilization techniques</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Core and postural stabilization</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Ergonomic and lifestyle advice</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Long-term recurrence prevention</li>
-    </ul>
-  </div>
-
-  <div data-id="neck-pain">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-bone"/></svg></div>
-    <h3 id="modalTitle">Neck Pain Treatment</h3>
-    <p class="modal-desc">Targeted treatment for neck stiffness and pain from poor posture, prolonged screen time, whiplash or cervical spondylosis.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Cervical mobilization and stretching</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Posture retraining</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Pain-relief therapeutic exercise</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Workstation ergonomics advice</li>
-    </ul>
-  </div>
-
-  <div data-id="knee-pain">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-walk"/></svg></div>
-    <h3 id="modalTitle">Knee Pain Physiotherapy</h3>
-    <p class="modal-desc">Physiotherapy for knee arthritis, ligament injuries and post-surgical knees to reduce pain and restore confident movement.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Quadriceps and hamstring strengthening</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Joint mobilization techniques</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Gait correction training</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Pain and swelling management</li>
-    </ul>
-  </div>
-
-  <div data-id="frozen-shoulder">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-hand"/></svg></div>
-    <h3 id="modalTitle">Frozen Shoulder Treatment</h3>
-    <p class="modal-desc">Structured manual therapy and graded exercise to reduce stiffness and gradually restore full shoulder range of motion.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Capsular stretching techniques</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Progressive range-of-motion exercises</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Pain modulation therapy</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Home exercise routine</li>
-    </ul>
-  </div>
-
-  <div data-id="elderly-care">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-users"/></svg></div>
-    <h3 id="modalTitle">Elderly Care Physiotherapy</h3>
-    <p class="modal-desc">Gentle, safety-focused physiotherapy for senior citizens to maintain strength, balance and independence at home.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Fall-prevention and balance training</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Joint care and gentle mobility work</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Mobility aid guidance</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Bedridden patient care</li>
-    </ul>
-  </div>
-
-  <div data-id="pain-management">
-    <div class="modal-icon"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg></div>
-    <h3 id="modalTitle">Pain Management Physiotherapy</h3>
-    <p class="modal-desc">Drug-free, non-invasive techniques to manage chronic pain conditions and improve day-to-day quality of life.</p>
-    <ul class="modal-list">
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Manual therapy and therapeutic exercise</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Electrotherapy modalities (TENS)</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Pain education and self-management</li>
-      <li><svg class="icon" aria-hidden="true"><use href="#ic-check"/></svg> Long-term lifestyle adjustment plan</li>
-    </ul>
-  </div>
-
-</div>
 
 <!-- ============ SERVICE AREAS ============ -->
 <section class="section section-alt" id="areas" aria-labelledby="areas-heading">
@@ -1366,18 +1230,18 @@ Learn More
       <p class="section-sub">Physio Seba currently provides doorstep physiotherapy in the following areas of Dhaka, with more locations added regularly.</p>
     </div>
     <div class="cards-grid">
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Dhanmondi</h3><p>Home physiotherapy visits available throughout Dhanmondi, Dhaka.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Mirpur</h3><p>Physiotherapist home visits across Mirpur 1 to Mirpur 14.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Uttara</h3><p>Doorstep physiotherapy service available across Uttara sectors.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Mohammadpur</h3><p>Home physiotherapy care available for residents of Mohammadpur.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Gulshan</h3><p>Convenient home visit physiotherapy across Gulshan 1 and 2.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Banani</h3><p>Professional physiotherapy at home throughout Banani, Dhaka.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Bashundhara</h3><p>Home physiotherapy sessions available across Bashundhara R/A.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Badda</h3><p>Doorstep physiotherapy care available in Badda and surrounding blocks.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Motijheel</h3><p>Home visit physiotherapy for residents and offices in Motijheel.</p></div></article>
-      <article class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Farmgate</h3><p>Physiotherapy home service available throughout Farmgate, Dhaka.</p></div></article>
+      <a href="/physiotherapy-dhanmondi/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Dhanmondi</h3><p>Home physiotherapy visits available throughout Dhanmondi, Dhaka.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-mirpur/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Mirpur</h3><p>Physiotherapist home visits across Mirpur 1 to Mirpur 14.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-uttara/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Uttara</h3><p>Doorstep physiotherapy service available across Uttara sectors.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-mohammadpur/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Mohammadpur</h3><p>Home physiotherapy care available for residents of Mohammadpur.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-gulshan/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Gulshan</h3><p>Convenient home visit physiotherapy across Gulshan 1 and 2.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-banani/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Banani</h3><p>Professional physiotherapy at home throughout Banani, Dhaka.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-bashundhara/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Bashundhara</h3><p>Home physiotherapy sessions available across Bashundhara R/A.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-badda/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Badda</h3><p>Doorstep physiotherapy care available in Badda and surrounding blocks.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-motijheel/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Motijheel</h3><p>Home visit physiotherapy for residents and offices in Motijheel.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
+      <a href="/physiotherapy-farmgate/" class="area-card reveal"><div class="area-pin"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg></div><div><h3>Farmgate</h3><p>Physiotherapy home service available throughout Farmgate, Dhaka.</p><span class="learn-more">Learn More <span aria-hidden="true">→</span></span></div></a>
     </div>
-    <p style="text-align:center; margin-top:2rem; color:var(--color-text-muted);">Don't see your area? <a href="tel:+8801914958611" style="color:var(--color-primary); font-weight:700;">Call us</a> — we are expanding across Dhaka every month.</p>
+    <p style="text-align:center; margin-top:2rem; color:var(--color-text-muted);">Don't see your area? <a href="tel:+8801914958611" aria-label="Call Physio Seba" style="color:var(--color-primary); font-weight:700;">Call us</a> — we are expanding across Dhaka every month.</p>
   </div>
 </section>
 
@@ -1788,7 +1652,7 @@ Learn More
           <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg></div>
           <div>
             <h3>Phone</h3>
-            <p><a class="value" href="tel:+8801914958611">+8801914958611</a></p>
+            <p><a class="value" href="tel:+8801914958611" aria-label="Call Physio Seba">+8801914958611</a></p>
             <p>Available for calls 7 days a week.</p>
           </div>
         </div>
@@ -1796,7 +1660,7 @@ Learn More
           <div class="icon-wrap"><svg class="icon" aria-hidden="true"><use href="#ic-whatsapp"/></svg></div>
           <div>
             <h3>WhatsApp</h3>
-            <p><a class="value" href="https://wa.me/8801914958611" target="_blank" rel="noopener">Chat with Physio Seba</a></p>
+            <p><a class="value" href="https://wa.me/8801914958611" aria-label="Contact Physio Seba on WhatsApp" target="_blank" rel="noopener">Chat with Physio Seba</a></p>
             <p>Fastest way to book an appointment.</p>
           </div>
         </div>
@@ -1815,11 +1679,11 @@ Learn More
           </div>
         </div>
         <div class="hero-cta" style="margin-top:.5rem;">
-          <a class="btn btn-accent" href="tel:+8801914958611" onclick="gtag_report_conversion();">
+          <a class="btn btn-accent" href="tel:+8801914958611" aria-label="Call Physio Seba" onclick="gtag_report_conversion();">
             <svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg> Call Now
           </a>
 
-          <a class="btn btn-whatsapp" href="https://wa.me/8801914958611" target="_blank" rel="noopener" aria-label="Chat with Physio Seba on WhatsApp" onclick="gtag_report_conversion();">
+          <a class="btn btn-whatsapp" href="https://wa.me/8801914958611" aria-label="Contact Physio Seba on WhatsApp" target="_blank" rel="noopener" aria-label="Chat with Physio Seba on WhatsApp" onclick="gtag_report_conversion();">
             <svg class="icon" aria-hidden="true"><use href="#ic-whatsapp"/></svg> WhatsApp Us
           </a>
         </div>
@@ -1849,14 +1713,14 @@ Learn More
     <div class="footer-brand">
       <div class="brand">
 <span class="brand-mark">
-  <img src="assets/physio-seba-icon.png" alt="Physio Seba">
+  <img src="assets/physio-seba-icon.svg" alt="Physio Seba" loading="lazy" decoding="async">
 </span>     
         <span>Physio Seba</span>
       </div>
       <p>Home physiotherapy service provider in Dhaka, Bangladesh — stroke rehabilitation, sports injury, post-surgery recovery, pain management and elderly care, delivered at your doorstep.</p>
       <div class="footer-social">
         <a href="https://www.facebook.com/physiosebabd" target="_blank" rel="noopener" aria-label="Physio Seba on Facebook"><svg class="icon" aria-hidden="true" style="width:18px;height:18px;"><use href="#ic-users"/></svg></a>
-        <a href="https://wa.me/8801914958611" target="_blank" rel="noopener" aria-label="Physio Seba on WhatsApp"><svg class="icon" aria-hidden="true" style="width:18px;height:18px;"><use href="#ic-whatsapp"/></svg></a>
+        <a href="https://wa.me/8801914958611" aria-label="Contact Physio Seba on WhatsApp" target="_blank" rel="noopener" aria-label="Physio Seba on WhatsApp"><svg class="icon" aria-hidden="true" style="width:18px;height:18px;"><use href="#ic-whatsapp"/></svg></a>
       </div>
     </div>
 
@@ -1890,7 +1754,7 @@ Learn More
     <li><a href="#faq">FAQ</a></li>
     <li><a href="/privacy-policy/">Privacy Policy</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="tel:+8801914958611">Call: +8801914958611</a></li>
+    <li><a href="tel:+8801914958611" aria-label="Call Physio Seba">Call: +8801914958611</a></li>
   </ul>
 </div>
   </div>
@@ -1906,9 +1770,9 @@ Learn More
 
 <!-- ============ FLOATING ACTIONS ============ -->
 <div class="floating-actions">
-<a class="fab fab-whatsapp" href="https://wa.me/8801914958611" target="_blank" rel="noopener" aria-label="Chat with Physio Seba on WhatsApp" >    <svg class="icon" aria-hidden="true"><use href="#ic-whatsapp"/></svg>
+<a class="fab fab-whatsapp" href="https://wa.me/8801914958611" aria-label="Contact Physio Seba on WhatsApp" target="_blank" rel="noopener" aria-label="Chat with Physio Seba on WhatsApp" >    <svg class="icon" aria-hidden="true"><use href="#ic-whatsapp"/></svg>
   </a>
-  <a class="fab fab-call" href="tel:+8801914958611" aria-label="Call Physio Seba now">
+  <a class="fab fab-call" href="tel:+8801914958611" aria-label="Call Physio Seba" aria-label="Call Physio Seba now">
     <svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg>
   </a>
 </div>
@@ -1958,42 +1822,6 @@ Learn More
       }
     });
   });
-
-  /* ---------- Service "Learn More" modal ---------- */
-  var overlay = document.getElementById('modalOverlay');
-  var modalRoot = document.getElementById('modalContentRoot');
-  var dataStore = document.getElementById('modal-data');
-  var closeBtn = document.getElementById('modalCloseBtn');
-  var lastFocused = null;
-
-  function openModal(id){
-    var tpl = dataStore.querySelector('[data-id="'+id+'"]');
-    if(!tpl) return;
-    modalRoot.innerHTML = tpl.innerHTML;
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    lastFocused = document.activeElement;
-    closeBtn.focus();
-
-    var actions = document.createElement('div');
-    actions.className = 'modal-actions';
-    actions.innerHTML =
-      '<a class="btn btn-accent" href="tel:+8801914958611"><svg class="icon" aria-hidden="true"><use href="#ic-phone"/></svg> Call Now</a>' +
-      '<a class="btn btn-whatsapp" href="https://wa.me/8801914958611" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#ic-whatsapp"/></svg> Book on WhatsApp</a>';
-    modalRoot.appendChild(actions);
-  }
-  function closeModal(){
-    overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-    if(lastFocused){ lastFocused.focus(); }
-  }
-  document.querySelectorAll('[data-modal-target]').forEach(function(btn){
-    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-modal-target')); });
-  });
-  closeBtn.addEventListener('click', closeModal);
-  overlay.addEventListener('click', function(e){ if(e.target === overlay){ closeModal(); } });
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('is-open')){ closeModal(); } });
-
   /* ---------- Scroll reveal ---------- */
   if('IntersectionObserver' in window){
     var observer = new IntersectionObserver(function(entries){
